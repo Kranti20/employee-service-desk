@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Service Desk</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Header -->
+<header>
+    <div class="header-content">
+        <div>
+            <h1>Employee Service Desk</h1>
+            <p>Manage employee support requests and workflows</p>
+        </div>
+        <div class="header-label">
+            Support Management Portal
+        </div>
+    </div>
+</header>
+
+<main>
+
+    <!-- Dashboard -->
+    <section class="dashboard">
+
+        <div class="card total-card">
+            <div class="card-icon">📋</div>
+            <h3>Total Requests</h3>
+            <p id="totalRequests">0</p>
+        </div>
+
+        <div class="card open-card">
+            <div class="card-icon">📂</div>
+            <h3>Open Requests</h3>
+            <p id="openRequests">0</p>
+        </div>
+
+        <div class="card progress-card">
+            <div class="card-icon">⏳</div>
+            <h3>In Progress</h3>
+            <p id="progressRequests">0</p>
+        </div>
+
+        <div class="card resolved-card">
+            <div class="card-icon">✅</div>
+            <h3>Resolved</h3>
+            <p id="resolvedRequests">0</p>
+        </div>
+
+    </section>
+
+    <!-- Create / Edit Request Form -->
+    <section class="request-form">
+
+        <div class="section-heading">
+            <div>
+                <h2 id="formHeading">Create Support Request</h2>
+                <p>Add or update an employee support request</p>
+            </div>
+        </div>
+
+        <form id="requestForm">
+
+            <input type="hidden" id="editId">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="title">Request Title *</label>
+                    <input
+                            type="text"
+                            id="title"
+                            placeholder="Enter request title"
+                            required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category *</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="IT">IT</option>
+                        <option value="HR">HR</option>
+                        <option value="Finance">Finance</option>
+                        <option value="Admin">Admin</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="priority">Priority *</label>
+                    <select id="priority" required>
+                        <option value="">Select Priority</option>
+                        <option value="LOW">Low</option>
+                        <option value="MEDIUM">Medium</option>
+                        <option value="HIGH">High</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="description">Description</label>
+                    <textarea
+                            id="description"
+                            placeholder="Describe the employee's issue or request"
+                    ></textarea>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button type="submit" id="submitButton" class="primary-btn">
+                    + Create Request
+                </button>
+
+                <button
+                        type="button"
+                        id="cancelEdit"
+                        class="cancel-btn"
+                        style="display: none;"
+                >
+                    Cancel Edit
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- All Requests -->
+    <section class="requests-section">
+
+        <div class="section-heading requests-heading">
+            <div>
+                <h2>All Support Requests</h2>
+                <p>View and manage all employee support tickets</p>
+            </div>
+
+            <button
+                    type="button"
+                    class="refresh-btn"
+                    onclick="loadRequests()"
+            >
+                ↻ Refresh
+            </button>
+        </div>
+
+        <!-- Search -->
+        <div class="search-container">
+            <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by request ID or title..."
+            >
+        </div>
+
+        <!-- Request Table -->
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+
+                <tbody id="requestTableBody">
+                <tr>
+                    <td colspan="6">Loading requests...</td>
+                </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- Success / Error Message -->
+    <div id="message" class="message"></div>
+
+</main>
+
+<!-- Footer -->
+<footer>
+    <p>Employee Service Desk | Support Request Management System</p>
+</footer>
+
+<!-- JavaScript -->
+<script src="script.js"></script>
+
+</body>
+
+</html>
